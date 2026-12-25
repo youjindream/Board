@@ -1,6 +1,6 @@
-package vo;
+package comment;
 
-public class CommentVO {
+public class CommentBean {
 	
 	private int id;
 	 

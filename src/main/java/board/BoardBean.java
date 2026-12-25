@@ -1,7 +1,7 @@
-package vo;
+package board;
 
 //VO : Value Object
-public class BoardVO { 
+public class BoardBean { 
 	
 	private int id;
 	

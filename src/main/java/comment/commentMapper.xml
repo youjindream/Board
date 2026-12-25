@@ -7,19 +7,19 @@
 <mapper namespace="comment">
 
 	<!-- boardId가 int 타입 이라서 -->
-	<select id="selectList" parameterType = "int" resultType ="vo.CommentVO">
+	<select id="selectList" parameterType = "int" resultType ="comment.CommentBean">
 		SELECT id, board_id AS boardId, content 
 		FROM board_comment
 		WHERE board_id = #{boardId}
 		ORDER BY id ASC;
 	</select>
 	
-	<insert id = "insert" parameterType = "vo.CommentVO">
+	<insert id = "insert" parameterType = "comment.CommentBean">
 		INSERT INTO board_comment(board_id, content)
 		VALUES (#{boardId}, #{content})
 	</insert>
 	
-	<update id="update" parameterType = "vo.CommentVO" >
+	<update id="update" parameterType = "comment.CommentBean" >
 		UPDATE board_comment 
 		SET content = #{content}
 		WHERE id = #{id}

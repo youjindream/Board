@@ -1,4 +1,4 @@
-package service;
+package board;
 
 import java.util.List;
 
@@ -6,12 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import dao.BoardDAO;
-import dao.CommentDAO;
-import vo.BoardVO;
+import comment.CommentDAO;
 
 @Service
-public class BoardService {
+public class BoardServiceImpl implements BoardService {
 	
 	@Autowired
 	private BoardDAO boardDAO;
@@ -19,27 +17,33 @@ public class BoardService {
 	@Autowired 
 	private CommentDAO commentDAO;
 	
-	public List<BoardVO> selectList(){
+	@Override
+	public List<BoardBean> selectList(){
 		return boardDAO.selectList();
 	}
 	
-	public BoardVO selectOne(Integer id) {
+	@Override
+	public BoardBean selectOne(Integer id) {
 		return boardDAO.selectOne(id);
 	}
 	
-	public void insert(BoardVO boardVO) {
-		boardDAO.insert(boardVO);
+	@Override
+	public void insert(BoardBean BoardBean) {
+		boardDAO.insert(BoardBean);
 	}
 	
-	public void update(BoardVO boardVO) {
-		boardDAO.update(boardVO);
+	@Override
+	public void update(BoardBean BoardBean) {
+		boardDAO.update(BoardBean);
 	}
 	
+	@Override
 	public void increaseLike(Integer id) {
 		boardDAO.increaseLike(id);
 	}
 	
 	// 삭제 순서 중요 댓글 → 게시글
+	@Override
 	@Transactional
 	public void delete(Integer id) {
 		commentDAO.deleteByBoardId(id);

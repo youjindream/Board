@@ -1,12 +1,10 @@
-package dao;
+package board;
 
 import java.util.List;
 
 import org.mybatis.spring.SqlSessionTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
-import vo.BoardVO;
 
 @Repository
 public class BoardDAO {
@@ -23,22 +21,22 @@ public class BoardDAO {
 	// 수정 update()
 	// 삭제 delete()
 	// xml의 board 그룹에서 id가 selectList인 SQL 실행
-	public List<BoardVO> selectList() {
+	public List<BoardBean> selectList() {
 		return sqlSession.selectList("board.selectList");
 		
 	}
 	
 	// 첫 번째 인자 : 실행할 SQL 쿼리 이름
 	// 두 번째 인자 : SQL에 전달할 파라미터 객체
-	public BoardVO selectOne(Integer id) {
+	public BoardBean selectOne(Integer id) {
 		return sqlSession.selectOne("board.selectOne", id);
 	}
 	
-	public void insert(BoardVO board) {
+	public void insert(BoardBean board) {
 	    sqlSession.insert("board.insert", board);
 	}
 	
-	public void update(BoardVO board) {
+	public void update(BoardBean board) {
 		sqlSession.update("board.update", board);
 	}
 	

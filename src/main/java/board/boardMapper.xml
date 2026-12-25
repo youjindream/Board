@@ -13,7 +13,7 @@
 	<!-- resultType은 SQL 조회 결과를 어떤 Java 객체에 담을지 지정하는 속성 -->
 	<!-- resultType은 전체 반환 타입이 아니라 조회 결과 한 행(Row)을 담을 객체의 타입 -->
 	<!-- DB 테이블·컬럼 명명 규칙: snake_case -->
-	<select id="selectList" resultType="vo.BoardVO">
+	<select id="selectList" resultType="board.BoardBean">
 		SELECT id, title, content, like_count AS likeCount
 		FROM board
 		ORDER BY id DESC;
@@ -21,19 +21,19 @@
 		
 	<!-- parameterType는 DAO에서 전달받은 파라미터의 데이터 타입 -->
 	<!-- #{필드명}은 Java에서 전달받은 객체의 필드 값을 가져오는 MyBatis 문법 -->
-	<select id= "selectOne" parameterType="int" resultType="vo.BoardVO">
+	<select id= "selectOne" parameterType="int" resultType="board.BoardBean">
 		SELECT id, title, content, like_count As likeCount
 		FROM board
 		WHERE id = #{id}
 	</select>
 	
 	<!-- id는 AUTO_INCREMENT 때문에 생략, like_count는 항상 0에서 시작하니까 -->
-	<insert id="insert" parameterType = "vo.BoardVO">
+	<insert id="insert" parameterType = "board.BoardBean">
 		INSERT INTO board(title, content, like_count)
 		VALUES (#{title}, #{content}, 0)
 	</insert>
 	
-	<update id="update" parameterType = "vo.BoardVO"> 
+	<update id="update" parameterType = "board.BoardBean"> 
 		UPDATE board
 		SET title = #{title},
 			content = #{content}

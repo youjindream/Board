@@ -1,4 +1,4 @@
-package controller;
+package board;
 
 import java.util.List;
 
@@ -10,10 +10,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import service.BoardService;
-import service.CommentService;
-import vo.BoardVO;
-import vo.CommentVO;
+import comment.CommentBean;
+import comment.CommentService;
 
 @Controller
 public class BoardController {
@@ -35,7 +33,7 @@ public class BoardController {
 	// return "이름" : JSP 화면 이름 ex) boardList.jsp
 	@GetMapping("/board/list") // http://localhost:8080/board/list
 	public String selectList(Model model) {
-		List<BoardVO> boardList = boardService.selectList();
+		List<BoardBean> boardList = boardService.selectList();
 		model.addAttribute("boardList", boardList);
 		return "boardList";
 	}
@@ -43,8 +41,8 @@ public class BoardController {
 	// @RequestParam("id") : JSP에서 전달한 name이 id인 값 가져오기
 	@GetMapping("/board/detail")
 	public String selectDetail(@RequestParam("id") Integer id, Model model) {
-		BoardVO boardVO = boardService.selectOne(id);
-		List<CommentVO> commentList = commentService.selectList(id);
+		BoardBean boardVO = boardService.selectOne(id);
+		List<CommentBean> commentList = commentService.selectList(id);
 		model.addAttribute("boardOne", boardVO);
 		model.addAttribute("commentList", commentList);
 		return "boardDetail";
@@ -53,7 +51,7 @@ public class BoardController {
 	// @ModelAttribute : JSP에서 전달한 데이터를 VO 객체에 자동으로 담음
 	// redirect: 브라우저가 해당 URL로 다시 요청하도록 하는 방식
 	@PostMapping("/board/insert")
-	public String insert(@ModelAttribute BoardVO board) {
+	public String insert(@ModelAttribute BoardBean board) {
 		boardService.insert(board);
 		return "redirect:/board/list";
 	}
@@ -65,7 +63,7 @@ public class BoardController {
 	}
 
 	@PostMapping("/board/update")
-	public String update(@ModelAttribute BoardVO board) {
+	public String update(@ModelAttribute BoardBean board) {
 		boardService.update(board);
 		return "redirect:/board/detail?id=" + board.getId();
 	}
