@@ -9,29 +9,29 @@
 	<!-- boardId가 int 타입 이라서 -->
 	<select id="selectList" parameterType = "int" resultType ="comment.CommentBean">
 		SELECT id, board_id AS boardId, content 
-		FROM board_comment
+		FROM comment
 		WHERE board_id = #{boardId}
 		ORDER BY id ASC;
 	</select>
 	
 	<insert id = "insert" parameterType = "comment.CommentBean">
-		INSERT INTO board_comment(board_id, content)
+		INSERT INTO comment(board_id, content)
 		VALUES (#{boardId}, #{content})
 	</insert>
 	
 	<update id="update" parameterType = "comment.CommentBean" >
-		UPDATE board_comment 
+		UPDATE comment 
 		SET content = #{content}
 		WHERE id = #{id}
 	</update>
 	
 	<delete id= "delete" parameterType ="int" >
-		DELETE FROM board_comment
+		DELETE FROM comment
 		WHERE id = #{id}
 	</delete>
 	
 	<delete id ="deleteByBoardId" parameterType = "int">
-		DELETE FROM board_comment
+		DELETE FROM comment
 		WHERE board_id = #{boardId};
 	</delete>
 </mapper>

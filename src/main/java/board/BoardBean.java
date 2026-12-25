@@ -1,6 +1,6 @@
 package board;
 
-//VO : Value Object
+//Bean : 게시글 데이터 저장 및 전달
 public class BoardBean { 
 	
 	private int id;
